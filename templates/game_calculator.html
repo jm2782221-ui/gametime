@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Completion Planner{% endblock %}
+{% block content %}
+<div class="container tool-page">
+  <div class="page-heading">
+    <h1>Game completion planner</h1>
+    <p>Estimate how many sessions you have left and which week you’ll finish.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <section class="form-card" aria-labelledby="input-title">
+        <h2 id="input-title">Game and schedule</h2>
+        {% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
+        <form method="post" action="{{ url_for('calculator') }}">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="total" class="form-label">Total game hours</label>
+              <input class="form-control" id="total" name="total" type="number" inputmode="decimal"
+                     step="0.01" min="0.01" max="1000" required value="{{ fields.total }}"
+                     placeholder="e.g. 22" aria-describedby="hours-help">
+            </div>
+            <div class="col-sm-6">
+              <label for="played" class="form-label">Hours already played <span class="field-optional">(optional)</span></label>
+              <input class="form-control" id="played" name="played" type="number" inputmode="decimal"
+                     step="0.01" min="0" max="1000" value="{{ fields.played }}"
+                     placeholder="e.g. 7" aria-describedby="hours-help">
+            </div>
+            <div class="col-sm-6">
+              <label for="session" class="form-label">Hours per session</label>
+              <input class="form-control" id="session" name="session" type="number" inputmode="decimal"
+                     step="0.01" min="0.01" max="24" required value="{{ fields.session }}"
+                     placeholder="e.g. 2" aria-describedby="hours-help">
+            </div>
+            <div class="col-sm-6">
+              <label for="weekly" class="form-label">Sessions per week</label>
+              <input class="form-control" id="weekly" name="weekly" type="number" inputmode="numeric"
+                     step="1" min="1" max="21" required value="{{ fields.weekly }}" placeholder="e.g. 3"
+                     aria-describedby="hours-help">
+            </div>
+          </div>
+          <p id="hours-help" class="form-text mb-0">Enter hours to the nearest 0.01. For a daily estimate, enter 7 sessions per week and use hours per session for your daily play time.</p>
+          <div class="form-actions">
+            <button class="btn btn-accent" type="submit">Estimate finish time <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="col-lg-6">
+      <section class="result-card" aria-labelledby="result-title">
+        <div class="result-head">
+          <span class="result-icon"><i class="bi bi-flag" aria-hidden="true"></i></span>
+          <h2 id="result-title">Estimated finish</h2>
+        </div>
+        {% if plan %}
+          {% set remaining, sessions, weeks = plan %}
+          <div class="result-value">{{ 'Already complete' if weeks == 0 else 'Week ' ~ weeks }}</div>
+          <p class="result-caption">{{ 'You’ve already played the estimated total hours.' if weeks == 0 else 'Week 1 starts with your next scheduled week of play.' }}</p>
+          <dl class="result-details">
+            <div><dt>Hours remaining</dt><dd>{{ '{:f}'.format(remaining.normalize()) }}</dd></div>
+            <div><dt>Sessions needed</dt><dd>{{ sessions }}</dd></div>
+            {% if daily_days is not none %}
+              <div><dt>At one session per day</dt><dd>{{ daily_days }} {{ 'day' if daily_days == 1 else 'days' }}</dd></div>
+            {% endif %}
+          </dl>
+        {% else %}
+          <div class="empty-result">
+            <h3>Ready when you are</h3>
+            <p>Enter your game hours and schedule to see your remaining time and finish week.</p>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

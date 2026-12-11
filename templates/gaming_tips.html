@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Guide{% endblock %}
+{% block content %}
+<div class="container tool-page">
+  <div class="page-heading">
+    <h1>GameTime guide</h1>
+    <p>Find out how play sessions turn into a finish-week estimate.</p>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <article class="step-card guide-card">
+        <span class="tile-icon"><i class="bi bi-controller" aria-hidden="true"></i></span>
+        <h2>Estimate remaining hours</h2>
+        <p>Subtract hours already played from the estimated total. Choose a total that matches your goal, such as the main story or a full playthrough.</p>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="step-card guide-card">
+        <span class="tile-icon"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
+        <h2>Choose a schedule</h2>
+        <p>Divide remaining hours by hours per session. Then divide the number of sessions by sessions per week. Round both results up so partial sessions and weeks count.</p>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="step-card guide-card">
+        <span class="tile-icon"><i class="bi bi-flag" aria-hidden="true"></i></span>
+        <h2>Read the finish week</h2>
+        <p>Week 1 starts with your next planned week of play. The last session can be shorter. Enter 7 sessions per week to also see the number of days at one session per day.</p>
+      </article>
+    </div>
+  </div>
+  <section class="guide-example">
+    <h2>15 hours left and 3 sessions per week</h2>
+    <p>A 22-hour game with 7 hours already played leaves 15 hours. At 2 hours per session, you need 8 sessions. At 3 sessions per week, the last session falls in week 3.</p>
+    <p class="guide-formula"><code>remaining hours = estimated total hours − hours already played</code></p>
+    <a class="text-link" href="{{ url_for('calculator') }}">Open the planner <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </section>
+</div>
+{% endblock %}
